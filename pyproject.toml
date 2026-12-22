@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vcstudio"
+version = "1.0.0"
+description = "Voice Cloning & Speech Synthesis Studio: DSP analysis + zero-shot voice cloning (XTTS-v2) + responsible-AI watermarking, in a Gradio web app."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "librosa>=0.10",
+    "soundfile>=0.12",
+    "matplotlib>=3.8",
+    "noisereduce>=3.0",
+]
+
+[project.optional-dependencies]
+ui = ["gradio>=5.0"]
+tts = ["coqui-tts>=0.27", "torch", "torchaudio"]
+dev = ["pytest>=8.0", "gradio_client"]
+
+[project.scripts]
+vcstudio-analyze = "vcstudio.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = [
+    "ignore::DeprecationWarning",
+    "ignore::UserWarning",
+]

@@ -1,0 +1,15 @@
+# Real zero-shot voice cloning with Coqui XTTS-v2.
+# coqui-tts is the maintained community fork of the (now unmaintained) original
+# Coqui "TTS" package. It keeps the same `from TTS.api import TTS` import path.
+# From coqui-tts 0.27.4 on, PyTorch is NOT bundled, so install it first:
+#
+#   pip install torch torchaudio        # (pick the CUDA build from pytorch.org on a GPU box)
+#   pip install -r requirements-tts.txt
+#
+coqui-tts>=0.27,<0.29
+# transformers 5.x (newest releases) breaks XTTS generation:
+#   AttributeError: 'NoneType' object has no attribute 'get_seq_length'
+# so stay on the last 4.x release (coqui-tts needs >=4.57).
+transformers>=4.57,<5
+# transformers 4.x needs huggingface-hub<1, which Gradio 6 rejects, so use Gradio 5 with real cloning:
+gradio>=5,<6

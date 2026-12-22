@@ -1,0 +1,17 @@
+# ---- Core (DSP, analysis, denoise, watermark, tests) -----------------------
+numpy>=1.26
+scipy>=1.11
+librosa>=0.10
+soundfile>=0.12
+matplotlib>=3.8
+noisereduce>=3.0
+
+# ---- Web UI ------------------------------------------------------------------
+gradio>=5.0
+
+# ---- Dev ---------------------------------------------------------------------
+pytest>=8.0
+gradio_client
+
+# ---- Real voice cloning (XTTS-v2) --------------------------------------------
+# Install separately, see requirements-tts.txt (needs PyTorch; GPU strongly advised).
